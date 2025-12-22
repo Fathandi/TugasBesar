@@ -11,9 +11,6 @@ ENV/
 env.bak/
 venv.bak/
 
-# Data files
-rawData/*.csv
-finalData/
 output/
 
 # IDE
