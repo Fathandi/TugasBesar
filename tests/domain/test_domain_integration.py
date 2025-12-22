@@ -101,8 +101,11 @@ class TestDomainLayerModularity:
                 # Should not import from outer layers
                 assert 'src.application' not in imports
                 assert 'src.infrastructure' not in imports
-                assert 'main' not in imports
+                
+                if 'import main' in imports or 'from main' in imports:
+                    assert False, "Domain imports main module"
                 assert 'tests' not in imports
+
             except (OSError, TypeError):
                 pass  # Some modules might not have source accessible
 

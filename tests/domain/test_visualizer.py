@@ -3,7 +3,6 @@ Tests for visualizer interfaces.
 """
 
 import pytest
-from abc import ABC, abstractmethod
 from typing import Dict, Any
 from src.domain.visualizers import IChartVisualizer
 
@@ -33,13 +32,19 @@ class TestIChartVisualizer:
     
     def test_method_signature(self):
         """Test visualize method signature."""
+        from typing import Dict, Any
+        
         sig = IChartVisualizer.visualize.__annotations__
         
-        assert 'analysis_result' in str(sig)
-        assert 'Dict[str, Any]' in str(sig)
-        assert 'output_dir' in str(sig)
-        assert 'str' in str(sig)
-        assert 'None' in str(sig)
+        # Check keys exist
+        assert 'analysis_result' in sig
+        assert 'output_dir' in sig
+        assert 'return' in sig
+        
+        # Check types
+        assert sig['analysis_result'] == Dict[str, Any]
+        assert sig['output_dir'] == str
+        assert sig['return'] is None  # None untuk return type void
 
 
 class TestVisualizerPattern:
@@ -47,11 +52,10 @@ class TestVisualizerPattern:
     
     def test_separation_of_concerns(self):
         """Test visualizers are separate from analyzers."""
-        # Visualizers should not contain analysis logic
         class TestVisualizer(IChartVisualizer):
             def visualize(self, analysis_result: Dict[str, Any], output_dir: str) -> None:
                 # Should only visualize, not analyze
-                assert 'analysis_result' in locals()  # Just uses result
+                assert 'analysis_result' in locals()
                 pass
         
         visualizer = TestVisualizer()
